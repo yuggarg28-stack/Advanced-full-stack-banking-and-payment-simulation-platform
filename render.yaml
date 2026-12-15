@@ -1,0 +1,33 @@
+# Render Blueprint - deploys the Bank System app as a SINGLE web service.
+# The Express server serves both the /api routes and the built React app
+# (client/build), so one service is all that is needed.
+#
+# Docs: https://render.com/docs/blueprint-spec
+# Deploy from the Render dashboard: New -> Blueprint, point at this repo.
+services:
+  - type: web
+    name: bank-system
+    runtime: node
+    plan: free # change to starter/standard for production traffic
+    region: oregon
+    buildCommand: npm install && npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      # MongoDB connection string (e.g. MongoDB Atlas). Set in the Render dashboard:
+      #   mongodb+srv://<user>:<password>@<cluster>.mongodb.net/bank-system
+      - key: DB_URL
+        sync: false
+      # Long random secret for JWT signing. Generate with:
+      #   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+      - key: JWT_SECRET
+        sync: false
+      # Optional - only needed for profile picture uploads (https://cloudinary.com)
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

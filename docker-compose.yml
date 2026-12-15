@@ -1,0 +1,30 @@
+# Local MongoDB for development.
+#
+#   Start:   docker compose up -d
+#   Stop:    docker compose down
+#   Logs:    docker compose logs -f mongo
+#
+# The host port defaults to 27018 so it does NOT clash with a MongoDB that is
+# already installed and running on 27017 (e.g. a Windows service). If you have
+# no other MongoDB running and prefer the standard port:
+#   MONGO_PORT=27017 docker compose up -d
+# ...and set DB_URL=mongodb://127.0.0.1:27017/bank-system in server/.env
+
+services:
+  mongo:
+    image: mongo:8
+    container_name: bank-system-mongo
+    restart: unless-stopped
+    ports:
+      - "${MONGO_PORT:-27018}:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  mongo_data:

@@ -1,0 +1,32 @@
+{
+  "name": "bank-system-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bank System App - React frontend + Express/MongoDB backend. Run locally and in production from a single workspace.",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently --kill-others -n server,client -c blue,green \"npm run dev --prefix server\" \"npm start --prefix client\"",
+    "seed": "npm run seed --prefix server",
+    "bench:lru": "node benchmarks/lru-cache.js",
+    "bench:ratelimit": "node benchmarks/rate-limiter.js",
+    "bench:hashchain": "node benchmarks/hash-chain.js",
+    "bench:hashtable": "node benchmarks/hash-table.js",
+    "bench:graph": "node benchmarks/graph.js",
+    "bench:queue": "node benchmarks/queue.js",
+    "bench:trie": "node benchmarks/trie.js",
+    "bench:heap": "node benchmarks/heap.js",
+    "bench:unionfind": "node benchmarks/union-find.js",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f mongo",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "mongoose": "^9.9.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

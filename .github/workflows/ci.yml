@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  server-tests:
+    name: Server unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Run unit tests
+        run: npm test --prefix server
+
+  smoke-test:
+    name: API smoke test (MongoDB)
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install dependencies (root + server)
+        run: |
+          npm ci
+          npm ci --prefix server
+      - name: Start the API
+        env:
+          DB_URL: mongodb://127.0.0.1:27017/bank-system
+          JWT_SECRET: ci-only-secret
+        run: |
+          npm start --prefix server &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:5000/health > /dev/null && break
+            sleep 1
+          done
+          curl -sf http://localhost:5000/health > /dev/null \
+            || { echo 'API did not become healthy on :5000'; exit 1; }
+      - name: Run the smoke test
+        env:
+          DB_URL: mongodb://127.0.0.1:27017/bank-system
+        run: node scripts/smoke-test.mjs
+
+  client-build:
+    name: Client production build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install client dependencies
+        run: npm ci --prefix client
+      - name: Build the frontend
+        run: npm run build --prefix client

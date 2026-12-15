@@ -1,0 +1,23 @@
+.ledger-page {
+  padding: 0 1rem 1rem;
+}
+
+.ledger-header {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ledger-verify-btn {
+  white-space: nowrap;
+}
+
+.ledger-badge {
+  font-weight: 500;
+}
+
+.ledger-hash {
+  font-size: 0.8rem;
+  background: #f1f3f5;
+  border-radius: 3px;
+  padding: 0.1rem 0.35rem;
+}

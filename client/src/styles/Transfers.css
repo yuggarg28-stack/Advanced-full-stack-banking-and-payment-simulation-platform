@@ -1,0 +1,36 @@
+.transfers-page {
+  padding: 0 1rem 1rem;
+}
+
+.transfer-card {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.balance-box {
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+.balance-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.balance-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.amount-in {
+  color: #198754;
+  font-weight: 600;
+}
+
+.amount-out {
+  color: #dc3545;
+  font-weight: 600;
+}
